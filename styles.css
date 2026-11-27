@@ -115,6 +115,12 @@ button.link { background: transparent; border-color: transparent; padding: 0 8px
 .teal { --label: var(--label-teal); }
 .stone { --label: var(--label-stone); }
 
+/* Folder accounts: where an account is used, as removable chips under its email */
+.row > div .folders { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font: 400 13px/1.4 var(--sans); color: var(--muted); }
+.folder { display: inline-flex; align-items: center; padding: 1px 2px 1px 10px; border-radius: 9999px; background: var(--pill); color: var(--ink); }
+.folder button.link { height: 22px; padding: 0 7px; font-size: 15px; }
+.pane-intro { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+
 /* Card ⋯ menu */
 .row { position: relative; }
 button.more { padding: 0 10px; font-size: 18px; letter-spacing: 1px; }
