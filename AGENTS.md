@@ -23,6 +23,7 @@ An Electron desktop app (Windows, macOS, Linux) that stores several Claude Code 
 | `docs/logo/` | Logo masters; see DESIGN.md → Logo. |
 | `llms.txt` | For AI assistants answering questions about Switcher or installing it: summary, install commands per OS, usage, links. |
 | `docs/FAQ.md` | User questions, install problems, and every user-facing message with its fix. |
+| `site/` | The website at harshul1484.github.io/switcher. `site/build.js` (no dependencies) fills `site/index.html` from `docs/FAQ.md` and `llms.txt` into `_site/`; `.github/workflows/pages.yml` publishes it on pushes to `main`. FAQ entries must stay in `**Question?**` + answer form. |
 | `index.html`, `styles.css` | Markup and the design tokens and components (see DESIGN.md). |
 | `core.test.js` | `node:test` suite with a fake home directory, fake `fetch` and fake `child_process.spawn`. |
 | `.github/workflows/ci.yml` | Branches and pull requests: test and package on all three systems. |
@@ -72,7 +73,7 @@ npm run dist   # installers for the current OS into dist/
 - Platform code branches on `process.platform` and must handle `win32`, `darwin` and `linux`.
 - UI uses the tokens in `styles.css`; check light and dark mode.
 - Comments explain *why*, in one line.
-- Keep the user docs true: when behaviour, settings, messages or install steps change, update `README.md`, `docs/FAQ.md` (messages table: exact wording) and `llms.txt` in the same pull request.
+- Keep the user docs true: when behaviour, settings, messages or install steps change, update `README.md`, `docs/FAQ.md` (messages table: exact wording), `llms.txt` and the feature list in `site/index.html` in the same pull request. `node site/build.js` checks the FAQ and `llms.txt` still parse.
 - Don't edit `version` in `package.json` or push version commits: release versions come from the `v*` tags, and `release.yml` stamps the version into each build.
 
 ## Helping someone use Switcher (no code changes)
@@ -81,4 +82,4 @@ If you're asked to install or set up Switcher for someone, use the per-OS comman
 
 ## Releasing
 
-Merge to `main` (it's protected: pull requests need the maintainer's approval and green CI). The release workflow tests on all three systems, takes the newest `v*` tag and bumps the patch version, pushes only that new tag (never a commit, so `main` stays protected), builds every installer with that version into a draft, and publishes it only if all builds succeed. For a minor or major bump use **Actions → Release → Run workflow**. Pushes that only change docs (`*.md`, `docs/`, `llms.txt`, `LICENSE`) don't release.
+Merge to `main` (it's protected: pull requests need the maintainer's approval and green CI). The release workflow tests on all three systems, takes the newest `v*` tag and bumps the patch version, pushes only that new tag (never a commit, so `main` stays protected), builds every installer with that version into a draft, and publishes it only if all builds succeed. For a minor or major bump use **Actions → Release → Run workflow**. Pushes that only change docs (`*.md`, `docs/`, `llms.txt`, `site/`, `LICENSE`) don't release.

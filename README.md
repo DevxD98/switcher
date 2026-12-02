@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/logo/logo.png" alt="Switcher logo: a white disc and a yellow-to-red disc trading places on one orbit" width="128">
+
 # Switcher
 
 **One click between Claude Code accounts.**<br>
@@ -8,6 +10,8 @@ See every account's session and weekly usage, and keep a 5-hour window running o
 [![Release build](https://github.com/Harshul1484/switcher/actions/workflows/release.yml/badge.svg)](https://github.com/Harshul1484/switcher/actions/workflows/release.yml)
 [![Platforms: Windows, macOS, Linux](docs/badges/platforms.svg)](#install)
 [![License: MIT](docs/badges/license.svg)](LICENSE)
+
+[Website](https://harshul1484.github.io/switcher/) · [FAQ](docs/FAQ.md)
 
 <br>
 
