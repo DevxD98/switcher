@@ -108,6 +108,16 @@ If a card can't load usage, **Reconnect** retries, or reopens sign-in when the l
 
 Switcher talks only to Anthropic (`api.anthropic.com` for usage, `platform.claude.com` to refresh an inactive account's login) and to GitHub for updates. No telemetry, no analytics, no third parties. It never refreshes the login Claude Code is currently using.
 
+## Ask an AI about Switcher
+
+ChatGPT, Claude, Gemini and other assistants can answer questions about Switcher, or install it for you, from one file. Paste this into your assistant:
+
+```text
+Read https://raw.githubusercontent.com/Harshul1484/switcher/main/llms.txt and help me with Switcher: <your question, or "install it on my computer">
+```
+
+Coding agents (Claude Code, Codex, Gemini CLI, Copilot, Cursor) working in this repository pick up [AGENTS.md](AGENTS.md) automatically. Questions and error messages are answered in the [FAQ](docs/FAQ.md).
+
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: every pull request is reviewed by the maintainer before it's merged, and merging into `main` ships a release. Please also follow the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -117,6 +127,8 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: every 
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute, and the rules for pull requests |
 | [DESIGN.md](DESIGN.md) | The design system: colours, type, components |
 | [AGENTS.md](AGENTS.md) | Guide for AI coding agents working on this repo |
+| [docs/FAQ.md](docs/FAQ.md) | Questions, install problems and every message with its fix |
+| [llms.txt](llms.txt) | Everything an AI assistant needs to answer questions or install Switcher |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability privately |
 
 ## Development

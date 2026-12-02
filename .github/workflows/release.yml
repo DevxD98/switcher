@@ -7,7 +7,7 @@ name: Release
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/CODEOWNERS', '.github/ISSUE_TEMPLATE/**']
+    paths-ignore: ['**.md', 'docs/**', 'llms.txt', 'LICENSE', '.github/CODEOWNERS', '.github/ISSUE_TEMPLATE/**']
   workflow_dispatch:
     inputs:
       bump:
