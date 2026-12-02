@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/logo/logo.png" alt="Switcher logo: a white disc and a yellow-to-red disc trading places on one orbit" width="128">
+
 # Switcher
 
 **One click between Claude Code accounts.**<br>
