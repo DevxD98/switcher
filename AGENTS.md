@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for AI coding agents (and humans) working on Switcher. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the process and [DESIGN.md](DESIGN.md) before touching the UI.
+Guide for AI coding agents (and humans) working on Switcher. Claude Code reads it through `CLAUDE.md`, Gemini CLI through `GEMINI.md`, Copilot through `.github/copilot-instructions.md`; Codex and Cursor read it directly. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the process and [DESIGN.md](DESIGN.md) before touching the UI.
 
 ## What this is
 
@@ -21,6 +21,8 @@ An Electron desktop app (Windows, macOS, Linux) that stores several Claude Code 
 | `assets/` | Shipped with the app: tray icons (`trayTemplate*.png` is the macOS menu-bar template image), `icon.png` (Linux window and notification icon), `logo.svg` (sidebar header). |
 | `build/` | Installer and app icons: `icon.icns` (macOS), `icon.ico` (Windows), `icons/` (Linux). Not shipped inside the app. |
 | `docs/logo/` | Logo masters; see DESIGN.md → Logo. |
+| `llms.txt` | For AI assistants answering questions about Switcher or installing it: summary, install commands per OS, usage, links. |
+| `docs/FAQ.md` | User questions, install problems, and every user-facing message with its fix. |
 | `index.html`, `styles.css` | Markup and the design tokens and components (see DESIGN.md). |
 | `core.test.js` | `node:test` suite with a fake home directory, fake `fetch` and fake `child_process.spawn`. |
 | `.github/workflows/ci.yml` | Branches and pull requests: test and package on all three systems. |
@@ -70,8 +72,13 @@ npm run dist   # installers for the current OS into dist/
 - Platform code branches on `process.platform` and must handle `win32`, `darwin` and `linux`.
 - UI uses the tokens in `styles.css`; check light and dark mode.
 - Comments explain *why*, in one line.
+- Keep the user docs true: when behaviour, settings, messages or install steps change, update `README.md`, `docs/FAQ.md` (messages table: exact wording) and `llms.txt` in the same pull request.
 - Don't edit `version` in `package.json` or push version commits: release versions come from the `v*` tags, and `release.yml` stamps the version into each build.
+
+## Helping someone use Switcher (no code changes)
+
+If you're asked to install or set up Switcher for someone, use the per-OS commands in `llms.txt`. Check `claude --version` first. Signing in is always done by the person, in the terminal **Add Account** opens; never ask for, read, copy or move their tokens or credential files. To diagnose a message the app shows, look it up in `docs/FAQ.md`.
 
 ## Releasing
 
-Merge to `main` (it's protected: pull requests need the maintainer's approval and green CI). The release workflow tests on all three systems, takes the newest `v*` tag and bumps the patch version, pushes only that new tag (never a commit, so `main` stays protected), builds every installer with that version into a draft, and publishes it only if all builds succeed. For a minor or major bump use **Actions → Release → Run workflow**. Pushes that only change docs (`*.md`, `docs/`, `LICENSE`) don't release.
+Merge to `main` (it's protected: pull requests need the maintainer's approval and green CI). The release workflow tests on all three systems, takes the newest `v*` tag and bumps the patch version, pushes only that new tag (never a commit, so `main` stays protected), builds every installer with that version into a draft, and publishes it only if all builds succeed. For a minor or major bump use **Actions → Release → Run workflow**. Pushes that only change docs (`*.md`, `docs/`, `llms.txt`, `LICENSE`) don't release.
