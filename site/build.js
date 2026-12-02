@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, '_site');
 const SITE = process.env.SITE_URL || 'https://harshul1484.github.io/switcher/';
 const REPO = 'https://github.com/Harshul1484/switcher';
-const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts use CRLF, which the heading search below doesn't match
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Links in docs/FAQ.md are relative to docs/; on the site they point at the site or at GitHub.
