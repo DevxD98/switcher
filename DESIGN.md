@@ -12,16 +12,17 @@ Switcher's look: warm, calm and quiet, in the spirit of Claude's own interface. 
 
 ## Logo
 
-An S in Cormorant Garamond (the app's title face) at the centre of a ripple: a wavy ring, then waves breaking into eight arms. Cream `#faf9f5` on a deep terracotta `#a9583e` tile with 28% rounded corners. The masters are in [`docs/logo/`](docs/logo/).
+**Orbit**: two discs on one orbit, caught mid-swap. A warm-white `#fefdf9` disc and a sun disc (a diagonal blend from yellow `#ffd13b` to red `#ff3b5b`) sit opposite each other on an ink `#141414` tile. Each one trails a soft motion smear in the other's colour (the white disc's smear is `#ff7f4a`), so the pair reads as two accounts trading places. One colourway only: the same ink tile everywhere, in light and dark mode. The masters are in [`docs/logo/`](docs/logo/).
 
 | File | Use |
 |---|---|
-| `logo.svg` | The full logo (S weight 600). For 48 px and up: Dock, Start menu, app menus, installer, README |
-| `logo-small.svg` | The small version: the wavy ring and a bolder S (weight 700) only. For 32 px and below, where the full ripple turns to texture: tray, taskbar, title bars, the sidebar header (`assets/logo.svg`) |
-| `logo-mark.svg` | The full mark alone, one colour, no tile |
+| `logo.png` | The full logo on its rounded tile, 1024 px. For 48 px and up: Dock, Start menu, app menus, installer, README |
+| `logo-small.png` | The small version: bigger discs, short faint trails. For 32 px and below, where the full trails blur into a smudge: tray, taskbar, title bars |
+| `logo-square.png` | The full artwork, square with no rounding, for places that apply their own mask |
 
-- **Platforms**: `build/icon.ico` (Windows: small version at 16–32 px, full from 48), `build/icon.icns` and `build/icon.png` (macOS, on Apple's icon grid: the tile is 824 of 1024), `build/icons/` (Linux, 16–512), `assets/icon.png` (Linux window and notification icon), `assets/tray*.png` (Windows and Linux tray), `assets/trayTemplate*.png` (macOS menu bar: black ring and S that macOS recolours).
-- **Don't** recolour, outline, stretch or rotate it, add effects, or redraw the S in another font; below 48 px always use the small version.
+- **Platforms**: `build/icon.ico` (Windows: small version at 16–32 px, full from 48), `build/icon.icns` and `build/icon.png` (macOS, on Apple's icon grid: the tile is 824 of 1024), `build/icons/` (Linux, 16–512, small version at 16 and 32), `assets/icon.png` (Linux window and notification icon), `assets/logo.svg` (sidebar header; wraps a 144 px PNG of the full logo), `assets/tray*.png` (Windows and Linux tray, small version), `assets/trayTemplate*.png` (macOS menu bar: the two discs and short trails in black, which macOS recolours).
+- The smears are soft blurs, so the logo is a raster image, not vector paths. Export from the 1024 px master; don't redraw it at small sizes.
+- **Don't** recolour it, swap the discs, add a second colourway, outline, stretch or rotate it, or put it on a light tile; below 48 px always use the small version.
 
 ## Colour
 
