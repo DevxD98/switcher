@@ -69,11 +69,14 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--l
 @keyframes trade-again { from { transform: rotate(-180deg); } to { transform: rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) { .orbit img, .orbit.again img { animation: none; } }
 
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
-.download { display: inline-flex; align-items: center; gap: .6rem; background: var(--sun); color: #141414; font-weight: 700; text-decoration: none; padding: .9rem 1.5rem; border-radius: 999px; font-size: 1.05rem; }
-.download:hover { color: #141414; filter: brightness(1.06); }
-.other { color: var(--muted); font-size: .95rem; }
-.fine { color: var(--muted); font-size: .9rem; margin-top: 1.5rem; max-width: 52ch; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+.get-label { color: var(--muted); margin-right: .3rem; }
+.download { display: inline-flex; align-items: center; color: var(--paper); font-weight: 700; text-decoration: none; padding: .8rem 1.35rem; border-radius: 999px; font-size: 1.02rem; border: 1px solid var(--line); background: var(--raised); }
+.download:hover { color: var(--paper); border-color: var(--muted); }
+.download.mine { background: var(--sun); color: #141414; border-color: transparent; }
+.download.mine:hover { color: #141414; filter: brightness(1.06); }
+.other { color: var(--muted); font-size: .95rem; margin-top: 1rem; max-width: 52ch; }
+.fine { color: var(--muted); font-size: .9rem; margin-top: .6rem; max-width: 52ch; }
 
 .shot { margin: 0; }
 .shot img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); }
@@ -120,6 +123,7 @@ footer p { max-width: var(--measure); }
   .bar nav a:not(:last-child) { display: none; }
   td:first-child { width: auto; }
 }
+@media (max-width: 520px) { .get-label { flex-basis: 100%; } .get { gap: .5rem; } .download { padding: .7rem 1rem; font-size: .98rem; } }
 </style>
 </head>
 <body>
@@ -133,10 +137,13 @@ footer p { max-width: var(--measure); }
   <div>
     <h1>One click between Claude Code accounts.</h1>
     <p class="lede">Save each Claude Code account once, switch with one click, and see every account's session and weekly usage. Free and open source, for Windows, macOS and Linux.</p>
-    <div class="get">
-      <a class="download" id="download" href="https://github.com/Harshul1484/switcher/releases/latest">Download Switcher</a>
-      <a class="other" href="#install">Other systems and install steps</a>
+    <div class="get" aria-labelledby="get-label">
+      <span id="get-label" class="get-label">Download for</span>
+      <a class="download" data-os="windows" href="https://github.com/Harshul1484/switcher/releases/latest/download/Switcher-Setup.exe">Windows</a>
+      <a class="download" data-os="mac" href="https://github.com/Harshul1484/switcher/releases/latest/download/Switcher-arm64.dmg">macOS</a>
+      <a class="download" data-os="linux" href="#linux">Linux</a>
     </div>
+    <p class="other">The macOS button is for Apple Silicon; Intel Macs use <a href="https://github.com/Harshul1484/switcher/releases/latest/download/Switcher-x64.dmg">Switcher-x64.dmg</a>. Linux comes as .deb, .rpm, .pacman and AppImage: see <a href="#install">Install</a>.</p>
     <p class="fine">Unofficial. Not affiliated with or endorsed by Anthropic. Needs the <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a> CLI.</p>
   </div>
   <button class="orbit" id="orbit" type="button" aria-label="Replay the switch animation"><img src="assets/orbit.png" alt="The Switcher logo: a white disc and a yellow-to-red disc trading places on one orbit" width="880" height="880"></button>
@@ -236,10 +243,11 @@ footer p { max-width: var(--measure); }
 <script>
 // Enhancements only: every link and answer above works without this script.
 (() => {
-  const ua = navigator.userAgent, dl = document.getElementById('download'), base = 'https://github.com/Harshul1484/switcher/releases/latest/download/';
-  if (/Windows/.test(ua)) { dl.href = base + 'Switcher-Setup.exe'; dl.textContent = 'Download for Windows'; }
-  else if (/Macintosh/.test(ua)) { dl.href = base + 'Switcher-arm64.dmg'; dl.textContent = 'Download for Mac'; }
-  else if (/Linux/.test(ua) && !/Android/.test(ua)) { dl.href = '#linux'; dl.textContent = 'Download for Linux'; dl.addEventListener('click', () => { document.getElementById('linux').open = true; }); }
+  // All three systems are always shown; the visitor's own gets the highlight.
+  const ua = navigator.userAgent;
+  const os = /Windows/.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'mac' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : null;
+  if (os) document.querySelector(`.download[data-os="${os}"]`).classList.add('mine');
+  document.querySelector('.download[data-os="linux"]').addEventListener('click', () => { document.getElementById('linux').open = true; });
   const orbit = document.getElementById('orbit');
   orbit.addEventListener('click', () => { orbit.classList.remove('again'); void orbit.offsetWidth; orbit.classList.add('again'); });
   const copy = document.getElementById('copy');
