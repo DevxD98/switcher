@@ -9,6 +9,8 @@ See every account's session and weekly usage, and keep a 5-hour window running o
 [![Platforms: Windows, macOS, Linux](docs/badges/platforms.svg)](#install)
 [![License: MIT](docs/badges/license.svg)](LICENSE)
 
+[Website](https://harshul1484.github.io/switcher/) · [FAQ](docs/FAQ.md)
+
 <br>
 
 <picture>
